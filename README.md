@@ -1,6 +1,6 @@
 # DWD Weather Warnings · CAP beta
 
-**2026.12.27b1 · Experimental Home Assistant custom component**
+**2026.12.27b2 · Experimental Home Assistant custom component**
 
 This independent fork reads the [official German DWD CAP STATUS archive](https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_DWD_STAT/) for a fixed municipal warning area. It preserves current and advance warning sensor keys. It has no dependency on a separate PC, dashboard, or AppDaemon installation.
 
@@ -29,3 +29,13 @@ The coordinator and sensor classes also passed a separate in-memory test with Ho
 Bei numerischen Gemeinde-Warnzellen mit neun Stellen und führender 8 liest diese Beta die amtlichen CAP-Statusdaten. Neue Einträge benötigen zur ersten Prüfung weiterhin WFS. Bei fehlenden, veralteten oder ungültigen Daten sind die Sensoren nicht verfügbar. Ein Ausfall ist keine Entwarnung. Bitte zunächst in einer getrennten Testinstanz prüfen. Die Komponente ersetzt dort die gleichnamige Standardintegration.
 
 See [NOTICE](NOTICE.md) and [Apache-2.0](LICENSE.md) for attribution and changes.
+
+## Optional regional outlook · Nordbayern
+
+For fixed municipal warning areas in Upper and Middle Franconia (prefix 8094 or 8095), enable **Wetterausblick Nordbayern** in the entity registry on one entry. Disabled by default. This sensor is regional and separate from current and advance warning levels. It does not send notifications or switch devices.
+
+The sensor checks the [DWD regional text index](https://opendata.dwd.de/weather/text_forecasts/html/) every 30 minutes while enabled. It reuses unchanged publications. Attributes include selected passages of DWMO VHDL54 and VHDL50–52, a headline, topic headings, source URL and publication, check and validity timestamps (Unix seconds). Match days by local date in Europe/Berlin. The text filter keeps general lowland forecasts and tries to exclude passages about Lower Franconia, the Upper Palatinate, Bavarian Forest and mountain peaks. Ambiguous clauses may be omitted or misclassified. Never use these hints as a local alarm or all-clear. Invalid reports make this sensor unavailable without affecting CAP.
+
+**Deutsch** · Der optionale Sensor für Ober- und Mittelfranken ist standardmäßig deaktiviert. Bei Bedarf bei einem Eintrag aktivieren. „Hinweis“ bedeutet, dass die Textauswahl für die Region einschließlich Flachland eine Gefahrenrubrik enthält. Die Auswahl nach Ortsnamen und Höhenlagen kann ungenau sein. Die amtlichen Warnstufen bleiben unabhängig.
+
+Offline tests: `python -B tests/test_outlook.py`. The dashboard and mail integration are installation-specific and not required by this component.
