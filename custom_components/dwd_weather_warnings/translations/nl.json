@@ -1,0 +1,15 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Apparaat is al geconfigureerd"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "region_identifier": "Warncell-ID of naam"
+                },
+                "description": "Om het gewenste gebied te identificeren, is ofwel de ID/naam van de waarschuwingscel ofwel de apparaattracker vereist. De opgegeven apparaattracker moet de kenmerken 'Latitude' en 'Longitude' bevatten."
+            }
+        }
+    }
+}

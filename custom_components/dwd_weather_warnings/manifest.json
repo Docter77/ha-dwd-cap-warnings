@@ -1,0 +1,25 @@
+{
+  "domain": "dwd_weather_warnings",
+  "name": "DWD Weather Warnings (CAP beta)",
+  "categories": [
+    "weather_alerts.public_warnings"
+  ],
+  "codeowners": [
+    "@Docter77"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "documentation": "https://github.com/Docter77/ha-dwd-cap-warnings",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "loggers": [
+    "dwdwfsapi"
+  ],
+  "requirements": [
+    "dwdwfsapi==1.2.0"
+  ],
+  "version": "2026.12.27b1",
+  "issue_tracker": "https://github.com/Docter77/ha-dwd-cap-warnings/issues"
+}

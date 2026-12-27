@@ -1,0 +1,67 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "O dispositivo xa est\u00e1 configurado",
+            "invalid_identifier": "O identificador de rexi\u00f3n / rastrexador de dispositivo indicado non \u00e9 v\u00e1lido."
+        },
+        "error": {
+            "ambiguous_identifier": "Non se poden indicar xuntos o identificador de rexi\u00f3n e o rastrexador de dispositivo.",
+            "attribute_not_found": "Non se atoparon os atributos obrigatorios \u00abLatitude\u00bb e \u00abLonxitude\u00bb no rastrexador de dispositivo indicado.",
+            "entity_not_found": "Non se atopou a entidade de rastrexador de dispositivo indicada.",
+            "invalid_identifier": "O identificador de rexi\u00f3n / rastrexador de dispositivo indicado non \u00e9 v\u00e1lido.",
+            "no_identifier": "Requ\u00edrese o identificador de rexi\u00f3n ou o rastrexador de dispositivo."
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "region_device_tracker": "Entidade de rastrexador de dispositivo",
+                    "region_identifier": "ID ou nome de Warncell"
+                },
+                "description": "Para identificar a rexi\u00f3n desexada, requ\u00edrese o ID / nome de Warncell ou un rastrexador de dispositivo. O rastrexador de dispositivo indicado ten que conter os atributos \u00abLatitude\u00bb e \u00abLonxitude\u00bb."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "advance_warning_level": {
+                "name": "Nivel de aviso previo",
+                "state_attributes": {
+                    "last_update": {
+                        "name": "\u00daltima actualizaci\u00f3n"
+                    },
+                    "region_id": {
+                        "name": "ID da rexi\u00f3n"
+                    },
+                    "region_name": {
+                        "name": "Nome da rexi\u00f3n"
+                    },
+                    "warning_count": {
+                        "name": "N\u00famero de avisos"
+                    }
+                }
+            },
+            "current_warning_level": {
+                "name": "Nivel de aviso actual",
+                "state_attributes": {
+                    "last_update": {
+                        "name": "\u00daltima actualizaci\u00f3n"
+                    },
+                    "region_id": {
+                        "name": "ID da rexi\u00f3n"
+                    },
+                    "region_name": {
+                        "name": "Nome da rexi\u00f3n"
+                    },
+                    "warning_count": {
+                        "name": "N\u00famero de avisos"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "position_error": {
+            "message": "Produciuse un erro ao obter a posici\u00f3n de {entity_id}"
+        }
+    }
+}
