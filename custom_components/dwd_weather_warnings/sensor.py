@@ -68,6 +68,11 @@ async def async_setup_entry(
     )
 
 
+    code = str(entry.data.get("region_identifier", ""))
+    if code.isdigit() and len(code) == 9 and code.startswith(("8094", "8095")):
+        async_add_entities([NorthernBavariaOutlook(unique_id)])
+
+
 class DwdWeatherWarningsSensor(
     CoordinatorEntity[DwdWeatherWarningsCoordinator], SensorEntity
 ):
@@ -158,3 +163,50 @@ class DwdWeatherWarningsSensor(
     def available(self) -> bool:
         """Could the device be accessed during the last update call."""
         return self.coordinator.api.data_valid
+
+
+class NorthernBavariaOutlook(SensorEntity):
+    """Optional regional forecast, deliberately independent of CAP polling."""
+
+    _attr_name = "Wetterausblick Nordbayern"
+    _attr_icon = "mdi:weather-partly-cloudy"
+    _attr_attribution = "Deutscher Wetterdienst"
+    _attr_entity_registry_enabled_default = False
+    _attr_should_poll = False
+
+    def __init__(self, unique_id: str) -> None:
+        self._attr_unique_id = f"{unique_id}-outlook-north-bavaria"
+        self._attr_available = False
+        self._cache = None
+        self._busy = False
+
+    async def async_added_to_hass(self) -> None:
+        from datetime import timedelta
+        from homeassistant.helpers.event import async_track_time_interval
+
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            async_track_time_interval(self.hass, self._refresh, timedelta(minutes=30))
+        )
+        self.hass.async_create_task(self._refresh())
+
+    async def _refresh(self, _now=None) -> None:
+        from . import dwd_outlook
+
+        if self._busy or self.hass is None:
+            return
+        self._busy = True
+        try:
+            self._cache = await self.hass.async_add_executor_job(
+                dwd_outlook.collect, self._cache
+            )
+            self._attr_native_value = dwd_outlook.state_of(self._cache)
+            self._attr_extra_state_attributes = self._cache
+            self._attr_available = True
+        except (OSError, ValueError):
+            self._attr_available = False
+            self._attr_extra_state_attributes = {}
+        finally:
+            self._busy = False
+        if self.hass is not None and self.entity_id:
+            self.async_write_ha_state()

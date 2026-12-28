@@ -20,6 +20,6 @@
   "requirements": [
     "dwdwfsapi==1.2.0"
   ],
-  "version": "2026.12.27b1",
+  "version": "2026.12.27b2",
   "issue_tracker": "https://github.com/Docter77/ha-dwd-cap-warnings/issues"
 }
